@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活動流程神經元圖</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f4f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #3d3d3a;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .card {
+    background: white;
+    border-radius: 16px;
+    border: 0.5px solid #e0dfd8;
+    padding: 1.5rem;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  button {
+    font-size: 13px;
+    padding: 7px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.85; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-normal  { border: 0.5px solid #534AB7; background: #534AB7; color: white; }
+  .btn-shrink  { border: 0.5px solid #BA7517; background: #EF9F27; color: #412402; }
+  .btn-cancel  { border: 0.5px solid #A32D2D; background: #E24B4A; color: white; }
+  .btn-reset   { border: 0.5px solid #c8c7c0; background: transparent; color: #73726c; }
+  .status-bar {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+    min-height: 18px;
+  }
+</style>
+</head>
+<body>
+<h1>活動任務流程圖</h1>
+<div class="card">
+<svg width="100%" viewBox="0 0 680 560" style="display:block;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Main lines -->
+  <line id="line-plan"      x1="340" y1="250" x2="200" y2="100" stroke="#e0e0e0" stroke-width="1.5"/>
+  <line id="line-volunteer" x1="340" y1="250" x2="115" y2="270" stroke="#e0e0e0" stroke-width="1.5"/>
+  <line id="line-pr"        x1="340" y1="250" x2="340" y2="440" stroke="#e0e0e0" stroke-width="1.5"/>
+  <line id="line-activity"  x1="340" y1="250" x2="540" y2="100" stroke="#e0e0e0" stroke-width="1.5"/>
+  <line id="line-media"     x1="340" y1="250" x2="570" y2="270" stroke="#e0e0e0" stroke-width="1.5"/>
+
+  <!-- Branch lines -->
+  <line id="line-shrink" x1="115" y1="270" x2="55" y2="430" stroke="#e8e8e8" stroke-width="1" stroke-dasharray="5 4"/>
+  <line id="line-cancel" x1="200" y1="100" x2="55" y2="185"  stroke="#e8e8e8" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <!-- Center -->
+  <circle cx="340" cy="250" r="52" fill="#EEEDFE"/>
+  <circle cx="340" cy="250" r="44" fill="#534AB7"/>
+  <text x="340" y="244" text-anchor="middle" fill="white" font-size="14" font-weight="500">接到活動</text>
+  <text x="340" y="261" text-anchor="middle" fill="#CECBF6" font-size="11">流程自動展開</text>
+
+  <!-- 企劃組 -->
+  <g id="node-plan">
+    <circle id="c-plan" cx="200" cy="82" r="44" fill="white" stroke="#e0e0e0" stroke-width="1.5"/>
+    <text id="t-plan" x="200" y="76" text-anchor="middle" fill="#aaa" font-size="13" font-weight="500">企劃組</text>
+    <text id="s-plan" x="200" y="92" text-anchor="middle" fill="#ccc" font-size="10">評估・安排</text>
+    <text id="b-plan" x="200" y="107" text-anchor="middle" font-size="10" font-weight="500" fill="#ccc"></text>
+  </g>
+
+  <!-- 取消節點 -->
+  <g id="node-cancel">
+    <circle id="c-cancel" cx="52" cy="175" r="36" fill="white" stroke="#e8e8e8" stroke-width="1.5"/>
+    <text id="t-cancel" x="52" y="171" text-anchor="middle" fill="#ccc" font-size="12" font-weight="500">取消</text>
+    <text id="s-cancel" x="52" y="186" text-anchor="middle" fill="#ddd" font-size="10">活動終止</text>
+  </g>
+
+  <!-- 志工組 -->
+  <g id="node-volunteer">
+    <circle id="c-volunteer" cx="100" cy="272" r="44" fill="white" stroke="#e0e0e0" stroke-width="1.5"/>
+    <text id="t-volunteer" x="100" y="266" text-anchor="middle" fill="#aaa" font-size="13" font-weight="500">志工組</text>
+    <text id="s-volunteer" x="100" y="282" text-anchor="middle" fill="#ccc" font-size="10">撈人・回報</text>
+    <text id="b-volunteer" x="100" y="298" text-anchor="middle" font-size="10" font-weight="500" fill="#ccc"></text>
+  </g>
+
+  <!-- 縮編節點 -->
+  <g id="node-shrink">
+    <circle id="c-shrink" cx="52" cy="430" r="36" fill="white" stroke="#e8e8e8" stroke-width="1.5"/>
+    <text id="t-shrink" x="52" y="426" text-anchor="middle" fill="#ccc" font-size="12" font-weight="500">縮編</text>
+    <text id="s-shrink" x="52" y="441" text-anchor="middle" fill="#ddd" font-size="10">縮小規模</text>
+  </g>
+
+  <!-- 公關組 -->
+  <g id="node-pr">
+    <circle id="c-pr" cx="340" cy="454" r="44" fill="white" stroke="#e0e0e0" stroke-width="1.5"/>
+    <text id="t-pr" x="340" y="448" text-anchor="middle" fill="#aaa" font-size="13" font-weight="500">公關組</text>
+    <text id="s-pr" x="340" y="464" text-anchor="middle" fill="#ccc" font-size="10">宣傳・IT協助</text>
+    <text id="b-pr" x="340" y="480" text-anchor="middle" font-size="10" font-weight="500" fill="#ccc"></text>
+  </g>
+
+  <!-- 活動組 -->
+  <g id="node-activity">
+    <circle id="c-activity" cx="524" cy="82" r="44" fill="white" stroke="#e0e0e0" stroke-width="1.5"/>
+    <text id="t-activity" x="524" y="76" text-anchor="middle" fill="#aaa" font-size="13" font-weight="500">活動組</text>
+    <text id="s-activity" x="524" y="92" text-anchor="middle" fill="#ccc" font-size="10">主導執行</text>
+    <text id="b-activity" x="524" y="107" text-anchor="middle" font-size="10" font-weight="500" fill="#ccc"></text>
+  </g>
+
+  <!-- 影音組 -->
+  <g id="node-media">
+    <circle id="c-media" cx="578" cy="272" r="44" fill="white" stroke="#e0e0e0" stroke-width="1.5"/>
+    <text id="t-media" x="578" y="266" text-anchor="middle" fill="#aaa" font-size="13" font-weight="500">影音組</text>
+    <text id="s-media" x="578" y="282" text-anchor="middle" fill="#ccc" font-size="10">記錄・後製</text>
+    <text id="b-media" x="578" y="298" text-anchor="middle" font-size="10" font-weight="500" fill="#ccc"></text>
+  </g>
+</svg>
+
+<div class="status-bar" id="status-text">選擇流程路線開始</div>
+
+<div class="btn-row">
+  <button id="btn-normal" class="btn-normal" onclick="runNormal()">▶ 人夠了（正常流程）</button>
+  <button id="btn-shrink" class="btn-shrink" onclick="runShrink()">⚠ 人不夠（縮編）</button>
+  <button id="btn-cancel" class="btn-cancel" onclick="runCancel()">✕ 人不夠（取消）</button>
+  <button class="btn-reset" onclick="resetAll()">↩ 重置</button>
+</div>
+</div>
+
+<script>
+function style(id, mode) {
+  const c = document.getElementById('c-'+id);
+  const t = document.getElementById('t-'+id);
+  const s = document.getElementById('s-'+id);
+  const b = document.getElementById('b-'+id);
+  const l = document.getElementById('line-'+id);
+  if (!c) return;
+  if (mode === 'active') {
+    c.setAttribute('fill','#EF9F27'); c.setAttribute('stroke','#BA7517'); c.setAttribute('stroke-width','3');
+    t.setAttribute('fill','#412402'); s.setAttribute('fill','#633806');
+    if (b) b.setAttribute('fill','#412402');
+    if (l) { l.setAttribute('stroke','#EF9F27'); l.setAttribute('stroke-width','3'); }
+  } else if (mode === 'done') {
+    c.setAttribute('fill','#534AB7'); c.setAttribute('stroke','#3C3489'); c.setAttribute('stroke-width','2.5');
+    t.setAttribute('fill','white'); s.setAttribute('fill','#CECBF6');
+    if (b) b.setAttribute('fill','#CECBF6');
+    if (l) { l.setAttribute('stroke','#534AB7'); l.setAttribute('stroke-width','2.5'); }
+  } else if (mode === 'warn') {
+    c.setAttribute('fill','#EF9F27'); c.setAttribute('stroke','#BA7517'); c.setAttribute('stroke-width','2.5');
+    t.setAttribute('fill','#412402'); s.setAttribute('fill','#633806');
+    if (b) b.setAttribute('fill','#412402');
+    if (l) { l.setAttribute('stroke','#EF9F27'); l.setAttribute('stroke-width','2'); }
+  } else if (mode === 'cancel') {
+    c.setAttribute('fill','#E24B4A'); c.setAttribute('stroke','#A32D2D'); c.setAttribute('stroke-width','2.5');
+    t.setAttribute('fill','white'); s.setAttribute('fill','#ffd0d0');
+    if (b) b.setAttribute('fill','white');
+    if (l) { l.setAttribute('stroke','#E24B4A'); l.setAttribute('stroke-width','2'); }
+  } else {
+    c.setAttribute('fill','white'); c.setAttribute('stroke','#e0e0e0'); c.setAttribute('stroke-width','1.5');
+    t.setAttribute('fill','#aaa'); s.setAttribute('fill','#ccc');
+    if (b) { b.textContent=''; b.setAttribute('fill','#ccc'); }
+    if (l) { l.setAttribute('stroke','#e0e0e0'); l.setAttribute('stroke-width','1.5'); }
+  }
+}
+
+function badge(id, txt) { const b = document.getElementById('b-'+id); if (b) b.textContent = txt; }
+function setStatus(txt) { document.getElementById('status-text').textContent = txt; }
+function disableLine(id) {
+  const l = document.getElementById('line-'+id);
+  if (l) { l.setAttribute('stroke','#f0f0f0'); l.setAttribute('stroke-width','1'); }
+}
+function setBtns(disabled) {
+  ['btn-normal','btn-shrink','btn-cancel'].forEach(id => {
+    document.getElementById(id).disabled = disabled;
+  });
+}
+
+function runNormal() {
+  resetAll(true); setBtns(true);
+  setTimeout(() => { style('plan','active'); badge('plan','評估中'); setStatus('企劃組 評估活動能否接...'); }, 200);
+  setTimeout(() => { style('plan','done'); badge('plan','✓ 可接'); style('volunteer','active'); badge('volunteer','撈人中'); disableLine('cancel'); setStatus('企劃組 確認可接 → 志工組 開始撈人'); }, 2200);
+  setTimeout(() => { style('volunteer','done'); badge('volunteer','✓ 人夠了'); style('plan','active'); badge('plan','收到回報'); disableLine('shrink'); setStatus('志工組 人夠 → 回報企劃組'); }, 4200);
+  setTimeout(() => { style('plan','done'); badge('plan','✓ 常駐'); style('pr','active'); badge('pr','宣傳中'); setStatus('企劃組 安排公關組宣傳（IT協助發文）'); }, 5700);
+  setTimeout(() => { style('pr','done'); badge('pr','✓ 完成'); style('activity','active'); badge('activity','執行中'); style('media','active'); badge('media','記錄中'); setStatus('活動開始！活動組 + 影音組 同時行動'); }, 7700);
+  setTimeout(() => { style('activity','done'); badge('activity','✓ 完成'); style('media','done'); badge('media','✓ 完成'); setStatus('🎉 流程完成！'); setBtns(false); }, 9700);
+}
+
+function runShrink() {
+  resetAll(true); setBtns(true);
+  setTimeout(() => { style('plan','active'); badge('plan','評估中'); setStatus('企劃組 評估活動能否接...'); }, 200);
+  setTimeout(() => { style('plan','done'); badge('plan','✓ 可接'); style('volunteer','active'); badge('volunteer','撈人中'); disableLine('cancel'); setStatus('企劃組 確認可接 → 志工組 開始撈人'); }, 2200);
+  setTimeout(() => { style('volunteer','active'); badge('volunteer','⚠ 人不夠'); setStatus('志工組 人力不足，回報企劃組...'); }, 4200);
+  setTimeout(() => {
+    style('volunteer','warn'); badge('volunteer','人不夠');
+    style('shrink','warn');
+    document.getElementById('line-shrink').setAttribute('stroke','#EF9F27');
+    document.getElementById('line-shrink').setAttribute('stroke-width','2');
+    style('plan','active'); badge('plan','縮編決策');
+    setStatus('人力不足 → 縮編活動規模，繼續進行');
+  }, 5700);
+  setTimeout(() => { style('plan','done'); badge('plan','✓ 縮編'); style('pr','active'); badge('pr','宣傳中'); setStatus('縮編確認 → 公關組 宣傳'); }, 7700);
+  setTimeout(() => { style('pr','done'); badge('pr','✓ 完成'); style('activity','active'); badge('activity','縮小執行'); style('media','active'); badge('media','記錄中'); setStatus('縮編活動開始！'); }, 9700);
+  setTimeout(() => { style('activity','done'); badge('activity','✓ 完成'); style('media','done'); badge('media','✓ 完成'); setStatus('縮編流程完成！'); setBtns(false); }, 11700);
+}
+
+function runCancel() {
+  resetAll(true); setBtns(true);
+  setTimeout(() => { style('plan','active'); badge('plan','評估中'); setStatus('企劃組 評估活動能否接...'); }, 200);
+  setTimeout(() => { style('plan','done'); badge('plan','✓ 可接'); style('volunteer','active'); badge('volunteer','撈人中'); disableLine('cancel'); setStatus('企劃組 確認可接 → 志工組 開始撈人'); }, 2200);
+  setTimeout(() => { style('volunteer','active'); badge('volunteer','⚠ 人不夠'); setStatus('志工組 人力不足，回報企劃組...'); }, 4200);
+  setTimeout(() => { style('volunteer','warn'); badge('volunteer','人不夠'); style('plan','active'); badge('plan','決策中'); setStatus('企劃組 評估後決定...'); }, 5700);
+  setTimeout(() => {
+    style('plan','cancel'); badge('plan','取消');
+    style('cancel','cancel');
+    document.getElementById('line-cancel').setAttribute('stroke','#E24B4A');
+    document.getElementById('line-cancel').setAttribute('stroke-width','2');
+    disableLine('pr'); disableLine('activity'); disableLine('media');
+    setStatus('⛔ 活動取消，流程終止');
+    setBtns(false);
+  }, 7700);
+}
+
+function resetAll(silent) {
+  ['plan','volunteer','pr','activity','media','cancel','shrink'].forEach(id => style(id,'idle'));
+  ['line-shrink','line-cancel'].forEach(id => {
+    const l = document.getElementById(id);
+    if (l) { l.setAttribute('stroke','#e8e8e8'); l.setAttribute('stroke-width','1'); l.setAttribute('stroke-dasharray','5 4'); }
+  });
+  if (!silent) { setStatus('選擇流程路線開始'); setBtns(false); }
+}
+</script>
+</body>
+</html>
